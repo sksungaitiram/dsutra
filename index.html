@@ -204,8 +204,8 @@ dialog::backdrop{background:rgba(10,12,20,.55)}
    url   : isi pautan Drive pada mana-mana item untuk menggantikan lembaran maklumat, contoh
            {n:"Carta Fungsi", url:"https://drive.google.com/...", h:`...`}                      */
 const GURU="SK SUNGAI TIRAM";
-/* DRIVE: tampal pautan folder Google Drive bagi butang Pengurusan Guru di antara tanda petikan */
-const DRIVE="";
+/* APP_GURU: pautan aplikasi Apps Script Pengurusan Guru (log masuk DELIMa guru). Isi dan senarai guru diurus dalam Google Sheet, bukan di sini */
+const APP_GURU="https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyO6MDIQK3V3Fw4FP1JYu0Hi6MS8n1MSbZDHeiIzEPlukxtIrXzkyt2o4Ss7YV8CLM/exec";
 /* LAWATAN: [jumlah, tarikh], diambil daripada statistik laman; jangan isi angka anggaran */
 const LAWATAN=[0,"1 Januari 2027"];
 document.querySelector('#lawat').remove();
@@ -409,7 +409,7 @@ const pCari=()=>({t:'Cari',h:`<input id="q" type="search" placeholder="Nama, jaw
 document.querySelectorAll('.kcari').forEach(b=>b.onclick=()=>{Q='';lembar(pCari,1)});
 $('#isi').addEventListener('click',e=>{const d=e.target.closest('button.buka')?.dataset;if(!d)return;lembar(d.k?pKelas(+d.k):d.w?pSesi(+d.w):d.s?pJK(d.s.split(',')):pItem(act,+d.j),1)});
 $('#db').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.lagu)document.dispatchEvent(new Event('togollagu'));else if(d.g)lembar(pWarga(+d.g));else if(d.kl)lembar(pKelas(...d.kl.split(',').map(Number)));else if(d.jk)lembar(pJK(d.jk.split(',')));else if(d.it)lembar(pItem(...d.it.split(',')));else if(d.q){Q=$('#q').value=d.q;hasil()}});
-if(DRIVE){const a=document.createElement('a');a.id='pguru';a.href=DRIVE;a.target='_blank';a.rel='noopener';a.style.textDecoration='none';a.append(...$('#pguru').childNodes);$('#pguru').replaceWith(a)}else $('#pguru').onclick=()=>lembar(()=>({t:'Pengurusan Guru',h:`<img src="${IMG.e20}" alt="" style="width:120px;margin:6px auto 0"><p style="text-align:center">Ruang dokumen untuk guru dan staf SK Sungai Tiram.</p><p style="text-align:center">Pautan Google Drive akan dimuatkan di sini.</p>`}),1);
+{const a=document.createElement('a');a.id='pguru';a.href=APP_GURU;a.target='_blank';a.rel='noopener';a.style.textDecoration='none';a.append(...$('#pguru').childNodes);$('#pguru').replaceWith(a)}
 $('#balik').onclick=()=>{jejak.pop();papar()};
 $('#tutup').onclick=()=>L.close();
 L.addEventListener('click',e=>{if(e.target===L)L.close()});
